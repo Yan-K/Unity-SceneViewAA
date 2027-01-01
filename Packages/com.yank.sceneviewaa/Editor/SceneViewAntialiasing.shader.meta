@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: cd1061d0d94b46d88dc3ac45ccbb07de
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _AreaTex: {fileID: 2800000, guid: 41962e3f958d4a96b6a6ff75a3100c9f, type: 3}
+  - _SearchTex: {fileID: 2800000, guid: de0bacb5330348f69589febca945ae8e, type: 3}
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

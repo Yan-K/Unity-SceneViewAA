@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      npm:
+        description: Publish to npm
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  PACKAGE: com.yank.sceneviewaa
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the version
+        run: |
+          version=$(jq -er .version "Packages/$PACKAGE/package.json")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Check that the version is new
+        run: |
+          tags=$(git ls-remote origin "refs/tags/$VERSION")
+          releases=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          if [ -n "$tags" ] || grep -qxF -- "$VERSION" <<< "$releases"; then
+            echo "::error::There is already a tag or release $VERSION. Raise the version in Packages/$PACKAGE/package.json."
+            exit 1
+          fi
+
+      - name: Build the files
+        run: |
+          git archive --format=zip --output="$PACKAGE-$VERSION.zip" "HEAD:Packages/$PACKAGE"
+          python3 .github/unitypackage.py "Packages/$PACKAGE" "$PACKAGE-$VERSION.unitypackage"
+
+      - name: Publish the release
+        run: |
+          gh release create "$VERSION" \
+            "$PACKAGE-$VERSION.zip" \
+            "$PACKAGE-$VERSION.unitypackage" \
+            "Packages/$PACKAGE/package.json" \
+            --target "$GITHUB_SHA" --title "$VERSION" --notes ""
+
+  # npm trusts this workflow, so there is no token to store.
+  npm:
+    needs: release
+    if: inputs.npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Publish to npm
+        run: npm publish "./Packages/$PACKAGE"

@@ -1,0 +1,29 @@
+{
+  "name": "YanK.SceneViewAntialiasing.URP.Editor",
+  "rootNamespace": "YanK",
+  "references": [
+    "YanK.SceneViewAntialiasing.Editor",
+    "YanK.SceneViewAntialiasing.URP",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "YANK_HAS_URP"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.render-pipelines.universal",
+      "expression": "",
+      "define": "YANK_HAS_URP"
+    }
+  ],
+  "noEngineReferences": false
+}

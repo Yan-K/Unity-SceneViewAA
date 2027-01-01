@@ -1,0 +1,18 @@
+{
+  "name": "com.yank.sceneviewaa",
+  "displayName": "Scene View AA",
+  "version": "1.0.0",
+  "unity": "2022.3",
+  "description": "Anti-aliasing for the Scene View. Choose FXAA, SMAA or MSAA on its toolbar. For the Built-in Render Pipeline and URP.",
+  "license": "MIT",
+  "author": { "name": "Yan-K", "url": "https://Yan-K.tv/" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yan-K/Unity-SceneViewAA.git",
+    "directory": "Packages/com.yank.sceneviewaa"
+  },
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}

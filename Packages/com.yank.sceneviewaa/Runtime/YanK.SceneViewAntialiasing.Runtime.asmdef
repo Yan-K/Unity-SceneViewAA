@@ -1,0 +1,17 @@
+{
+  "name": "YanK.SceneViewAntialiasing.Runtime",
+  "rootNamespace": "YanK",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_EDITOR",
+    "!UNITY_7000_0_OR_NEWER"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
