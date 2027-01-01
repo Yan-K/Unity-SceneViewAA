@@ -36,14 +36,6 @@ URP では、Scene ビューのツールバーにあるエフェクトのメニ�
    - Scope: `com.yank`
 2. **Window > Package Manager**（新しいバージョンでは **Window > Package Management > Package Manager**）を開き、**My Registries** で Scene View AA をインストールします。
 
-### OpenUPM から
-
-上と同じ手順で Scoped Registry を追加します。URL は `https://package.openupm.com` です。[OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html) も使えます。
-
-```
-openupm add com.yank.sceneviewaa
-```
-
 ### リリースから
 
 1. [Releases](https://github.com/Yan-K/Unity-SceneViewAA/releases) から `com.yank.sceneviewaa-<バージョン>.unitypackage` をダウンロードします。

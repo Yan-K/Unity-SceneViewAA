@@ -36,14 +36,6 @@ Known issue: in Unity 6000.7, MSAA has no effect after you switch a project from
    - Scope: `com.yank`
 2. Open **Window > Package Manager** (newer versions: **Window > Package Management > Package Manager**), choose **My Registries** and install Scene View AA.
 
-### From OpenUPM
-
-Add a scoped registry as above, with the URL `https://package.openupm.com`. Or use the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html):
-
-```
-openupm add com.yank.sceneviewaa
-```
-
 ### From a release
 
 1. Download `com.yank.sceneviewaa-<version>.unitypackage` from [Releases](https://github.com/Yan-K/Unity-SceneViewAA/releases).

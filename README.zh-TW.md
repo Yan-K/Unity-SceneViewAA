@@ -36,14 +36,6 @@ Unity Scene View 的抗鋸齒。
    - Scope: `com.yank`
 2. 打開 **Window > Package Manager**（較新的版本：**Window > Package Management > Package Manager**），選 **My Registries**，再安裝 Scene View AA。
 
-### 從 OpenUPM
-
-照上面的方式新增 Scoped Registry，URL 改用 `https://package.openupm.com`。也可以用 [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html)：
-
-```
-openupm add com.yank.sceneviewaa
-```
-
 ### 從 release
 
 1. 從 [Releases](https://github.com/Yan-K/Unity-SceneViewAA/releases) 下載 `com.yank.sceneviewaa-<版本>.unitypackage`。
